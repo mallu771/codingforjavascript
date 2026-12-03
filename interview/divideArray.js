@@ -1,0 +1,11 @@
+function divideArray(arr,size){
+let result = [];
+for (let i= 0; i < arr.length; i+=size) {
+    result.push(arr.slice(i, i + size))
+}
+return result
+}
+
+const arr = [1, 2, 3, 4, 5, 6, 7];
+const size = 3;
+console.log(divideArray(arr,3))

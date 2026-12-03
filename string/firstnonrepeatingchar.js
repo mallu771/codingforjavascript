@@ -9,7 +9,7 @@ function NonrepeatingChar(str){
         
     }
   for (const element of str) {
-    console.log(frequency[element])
+    //console.log(frequency[element])
     if(frequency[element]=== 1){
         return element
     }
