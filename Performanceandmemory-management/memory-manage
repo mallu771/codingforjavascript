@@ -1,0 +1,35 @@
+What is memory management?
+JavaScript allocates memory for variables, objects, arrays and functions.
+
+When objects are no longer reachable, the JavaScript engine can reclaim their memory through garbage collection.
+2. Memory leaks
+A memory leak happens when an application unintentionally retains objects that are no longer needed.
+
+Common causes:
+- Unremoved event listeners.
+- Unnecessary global variables.
+- Timers that keep running.
+- Closures retaining large objects.
+- Detached DOM elements still referenced by JavaScript.
+
+const handler = () => {
+  console.log("Window resized");
+};
+
+window.addEventListener("resize", handler);
+
+// Later, when no longer needed:
+window.removeEventListener("resize", handler);
+
+useEffect(() => {
+  const handleResize = () => {
+    console.log(window.innerWidth);
+  };
+
+  window.addEventListener("resize", handleResize);
+
+  return () => {
+    window.removeEventListener("resize", handleResize);
+  };
+}, []);
+

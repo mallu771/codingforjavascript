@@ -1,0 +1,14 @@
+//When an event happens on a child element, it can propagate upward through its parent elements.
+
+<div id="parent">
+    <button id="child">click me</button>
+</div>
+
+<script>
+    document.querySelector("#parent").addEventListener("click",()=>{
+        console.log("parent")
+    })
+     document.querySelector("#child").addEventListener("click",()=>{
+        console.log("child")
+    })
+</script>

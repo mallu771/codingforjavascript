@@ -1,0 +1,16 @@
+Event handling
+const button = document.querySelector("#saveButton");
+
+button.addEventListener("click", () => {
+  console.log("Employee saved");
+});
+
+Common events:
+- click
+- change
+- input
+- submit
+- keydown
+- keyup
+- mouseover
+- scroll

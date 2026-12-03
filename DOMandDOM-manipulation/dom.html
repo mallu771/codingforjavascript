@@ -1,0 +1,13 @@
+<div id="app">
+  <h1 id="title">Employee Dashboard</h1>
+  <button id="btn">Change Title</button>
+</div>
+
+<script>
+    let title = document.getElementById("title");
+    let button = document.getElementById("btn");
+    button.addEventListener("click",()=>{
+        title.textContent = "Employee Title"
+    })
+</script>
+Real-world usage: When a user clicks a button, JavaScript changes the displayed content.

@@ -1,0 +1,19 @@
+DOM and DOM manipulation
+1. What is DOM?
+DOM stands for Document Object Model.
+
+The browser converts an HTML document into a tree-like structure of objects that
+ JavaScript can access and manipulate.
+
+ Important DOM methods
+Method	                 Purpose
+getElementById()	Select element by ID
+querySelector()	Select first matching element
+querySelectorAll()	Select all matching elements
+createElement()	Create HTML element
+appendChild()	Add child element
+remove()	Remove element
+classList.add()	Add CSS class
+classList.remove()	Remove CSS class
+setAttribute()	Set an attribute
+textContent	Read or update text

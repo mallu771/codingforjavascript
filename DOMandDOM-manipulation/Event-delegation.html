@@ -1,0 +1,27 @@
+<!-- Event delegation means attaching one event listener to a parent 
+instead of attaching separate listeners to every child.
+
+Real-world example: Employee table with dynamic delete buttons. -->
+
+<ul id="employees">
+  <li>John <button class="delete">Delete</button></li>
+  <li>David <button class="delete">Delete</button></li>
+  <li>Smith <button class="delete">Delete</button></li>
+</ul>
+
+<script>
+    document.querySelector("#employees").addEventListener(
+  "click",
+  event => {
+    const button = event.target.closest(".delete");
+
+    if (!button) return;
+
+    button.closest("li").remove();
+  }
+);
+</script>
+Benefits:
+- Fewer event listeners.
+- Works for dynamically added elements.
+- Easier to maintain.

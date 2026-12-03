@@ -1,0 +1,23 @@
+//Memoization stores results of expensive function calls so the same input can reuse a previous result.
+function memoize(fn) {
+  const cache = new Map();
+
+  return function (num) {
+    if (cache.has(num)) {
+      return cache.get(num);
+    }
+
+    const result = fn(num);
+
+    cache.set(num, result);
+
+    return result;
+  };
+}
+
+const square = memoize(num => num * num);
+
+console.log(square(5)); // Calculates 25
+console.log(square(5)); // Returns cached 25
+
+//Real-world usage: Expensive calculations and repeated computations.

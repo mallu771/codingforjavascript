@@ -1,0 +1,7 @@
+//Time complexity describes how the amount of work grows as the input grows.
+/* Complexity            	Example
+O(1)	             Access array element by index
+O(log n)	            Binary search
+O(n)	                 Single loop
+O(n log n)	          Efficient comparison sorting
+O(n²)	               Nested loops over same input */

@@ -1,0 +1,41 @@
+What is CORS?
+CORS means Cross-Origin Resource Sharing.
+
+It is a browser security mechanism controlling whether a webpage from one origin can access resources from another origin.
+
+Example:
+Frontend: http://localhost:5173
+Backend:  http://localhost:5000
+
+These are different origins because their ports differ.
+
+Express example:
+
+const express = require("express");
+const cors = require("cors");
+
+const app = express();
+
+app.use(cors({
+  origin: "http://localhost:5173"
+}));
+
+app.use(express.json());
+
+app.get("/api/employees", (req, res) => {
+  res.json([
+    { id: 1, name: "John" },
+    { id: 2, name: "David" }
+  ]);
+});
+
+app.listen(5000);
+
+For production, configure allowed origins deliberately rather than allowing every origin by default.
+
+Fetch                       	Axios
+Built into modern browsers	External library
+Doesn't reject automatically for HTTP 404/500	Rejects for non-2xx responses by default
+JSON parsing generally uses response.json()	Automatically transforms JSON responses
+No built-in interceptors	Supports interceptors
+Supports AbortController	Supports request cancellation with AbortController

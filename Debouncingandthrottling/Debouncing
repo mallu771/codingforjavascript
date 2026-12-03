@@ -1,0 +1,38 @@
+/* Debouncing
+Debouncing delays execution until a specified amount of time has passed since the last call.
+
+Real-world example: Search a list of products.
+
+Without debounce:
+User types: R
+API call
+User types: Re
+API call
+User types: React
+API call
+
+With debounce:
+User types: React
+Wait 500ms
+One API call
+
+Implementation: */
+function debounce(callback, delay) {
+  let timer;
+
+  return function (...args) {
+    clearTimeout(timer);
+
+    timer = setTimeout(() => {
+      callback.apply(this, args);
+    }, delay);
+  };
+}
+
+const searchProducts = debounce(value => {
+  console.log("Searching:", value);
+}, 500);
+
+searchProducts("R");
+searchProducts("Re");
+searchProducts("React");

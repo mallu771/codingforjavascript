@@ -1,0 +1,9 @@
+Event capturing
+Capturing is the propagation phase where an event travels from the outer ancestors toward the target.
+document.querySelector("#parent").addEventListener(
+  "click",
+  () => console.log("Parent capturing"),
+  true
+);
+
+The third argument true enables capturing.

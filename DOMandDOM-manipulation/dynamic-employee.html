@@ -1,0 +1,13 @@
+<!-- //Creating a dynamic employee list -->
+<ul id="employeeList"></ul>
+<script>
+    const employees = ["John", "David", "Smith"];
+    let list = document.getElementById("employeeList")
+    employees.forEach((name)=>{
+        let li = document.createElement("li");
+        li.textContent = name
+       list.append(li)
+    })
+</script>
+
+<!-- Real-world usage: Rendering records received from an API. -->

@@ -1,0 +1,54 @@
+1. Local Storage
+Stores key-value data in the browser. It generally remains after the browser is closed and reopened, until it is cleared or removed.
+const user = {
+  id: 101,
+  name: "John"
+};
+
+// Save
+localStorage.setItem("user", JSON.stringify(user));
+
+// Retrieve
+const savedUser = JSON.parse(localStorage.getItem("user"));
+
+console.log(savedUser);
+
+// Remove
+localStorage.removeItem("user");
+
+// Clear everything for this origin
+localStorage.clear();
+
+
+Real-world usage:
+- Theme preferences.
+- Non-sensitive user preferences.
+- Shopping cart persistence.
+2. Session Storage
+Stores data for the lifetime of a browser tab's page session.
+sessionStorage.setItem("currentPage", "dashboard");
+
+const page = sessionStorage.getItem("currentPage");
+
+console.log(page);
+
+Real-world usage:
+- Temporary form progress.
+- Current tab workflow.
+- Temporary navigation state.
+3. Cookies
+Cookies are small pieces of data stored by the browser and can be sent to the server with matching HTTP requests.
+
+Example:
+document.cookie = "theme=dark; path=/; max-age=3600; SameSite=Lax";
+
+A JavaScript-created cookie cannot be made HttpOnly. That attribute must be set by the server in the Set-Cookie response header.
+4. Difference between the three
+Feature	Local Storage	Session Storage	Cookies
+Storage size	Usually around 5–10 MB, browser-dependent	Similar browser-dependent limits	Usually around 4 KB per cookie
+Lifetime	Until cleared or removed	Until tab's page session ends	Configurable expiry
+Sent automatically with HTTP requests	No	No	Yes, when matching cookie rules apply
+JavaScript access	Yes	Yes	Usually, unless HttpOnly
+Common use	Preferences	Temporary tab data	Session management
+
+
